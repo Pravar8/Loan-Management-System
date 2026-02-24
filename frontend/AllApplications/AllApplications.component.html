@@ -1,0 +1,95 @@
+<div class="all-applications-container">
+  <div class="page-header">
+    <h2>Loan Repository</h2>
+    <p class="subtitle">Search and manage all applications across the system.</p>
+  </div>
+
+  <div class="filter-card" *ngIf="!selectedApplication">
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label>Applicant Name</label>
+        <input type="text" [(ngModel)]="filters.searchName" (input)="applyFilters()" 
+               placeholder="Search e.g. Matheus" class="styled-input">
+      </div>
+
+      <div class="filter-group">
+        <label>Loan Type</label>
+        <select [(ngModel)]="filters.loanType" (change)="applyFilters()" class="styled-input">
+          <option value="">All Types</option>
+          <option value="Personal Loan">Personal Loan</option>
+          <option value="Home Loan">Home Loan</option>
+          <option value="Business Loan">Business Loan</option>
+          <option value="Education Loan">Education Loan</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>From Date</label>
+        <input type="date" [(ngModel)]="filters.startDate" (change)="applyFilters()" class="styled-input">
+      </div>
+
+      <div class="filter-group">
+        <label>To Date</label>
+        <input type="date" [(ngModel)]="filters.endDate" (change)="applyFilters()" class="styled-input">
+      </div>
+
+      <div class="filter-actions">
+        <button class="btn-reset" (click)="resetFilters()">Clear Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="applications-grid" *ngIf="!selectedApplication">
+    <div class="application-card" *ngFor="let app of applications; trackBy: trackByAppId" (click)="openApplication(app)">
+      <div class="card-header">
+        <span class="app-id">#{{ app.application_id }}</span>
+        <span class="status-badge" [className]="getStatusClass(app.status)">{{ app.status }}</span>
+      </div>
+
+      <div class="card-body">
+        <h4>{{ app.name }}</h4> 
+        <p class="loan-type-tag">{{ app.type }}</p>
+        <p class="amount-text">{{ app.amount | currency:'INR':'symbol':'1.0-0':'en-IN'}}</p>
+        
+        <div class="info-row">
+          <span> {{ app.sourcing || 'General' }}</span>
+          <span> {{ app.submission_date | date:'mediumDate' }}</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button class="view-link">View Full Profile →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="single-app-window" *ngIf="selectedApplication">
+    <button class="btn-reset" (click)="selectedApplication = null">← Back to Dashboard</button>
+    
+    <div class="details-grid">
+      <div class="detail-section">
+        <h3>Personal Information</h3>
+        <p><strong>Full Name:</strong> {{ selectedApplication.name }}</p>
+        <p><strong>Aadhar Number:</strong> {{ selectedApplication.aadhar_number }}</p> 
+        <p><strong>PAN Card:</strong> {{ selectedApplication.pan_number }}</p>
+        <p><strong>Email:</strong> {{ selectedApplication.email }}</p>
+      </div>
+
+      <div class="detail-section">
+        <h3>Loan & Terms</h3>
+        <p><strong>Requested Amount:</strong> {{ selectedApplication.amount | currency:'INR' :'symbol':'1.0-0':'en-IN'}}</p>
+        <p><strong>Interest Rate (ROI):</strong> {{ selectedApplication.roi }}%</p> 
+        <p><strong>Processing Fees:</strong> {{ selectedApplication.fees | currency:'INR' }}</p>
+        <p><strong>Purpose:</strong> {{ selectedApplication.reason }}</p>
+      </div>
+    </div>
+
+    <button class="revoke-btn" (click)="revokeApplication(selectedApplication.application_id)">
+      Reject This Application
+    </button>
+  </div>
+
+  <div *ngIf="applications.length === 0 && !loading" class="no-data-msg">
+    <p>No applications match your search criteria.</p>
+  </div>
+</div>

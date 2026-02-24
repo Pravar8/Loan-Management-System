@@ -1,0 +1,126 @@
+<div class="page-wrapper">
+    <div class="container-wide">
+        
+        <div class="step-indicator">
+            <span [class.active]="currentStep === 1">1. Basic Info</span>
+            <span class="separator">→</span>
+            <span [class.active]="currentStep === 2">2. Verification</span>
+        </div>
+
+        <form #loanForm="ngForm" *ngIf="currentStep === 1" (keydown.enter)="$event.preventDefault()">
+            <div class="header-section">
+                <h2 class="form-title">New Loan Application</h2>
+                <p class="subtitle">Please fill in the primary details to check eligibility.</p>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-column">
+                    <h3 class="column-subtitle">Identity & Contact</h3>
+                    
+                    <div class="input-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" id="firstName" name="firstName" [(ngModel)]="application.firstName" required placeholder="Enter first name" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" id="lastName" name="lastName" [(ngModel)]="application.lastName" required placeholder="Enter last name" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" [(ngModel)]="application.email" required placeholder="name@example.com" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" [(ngModel)]="application.phone" required placeholder="10-digit mobile number" />
+                    </div>
+                </div>
+
+                <div class="form-column">
+                    <h3 class="column-subtitle">Loan Details</h3>
+
+                    <div class="input-group">
+                        <label for="loanType">Loan Type <span class="required">*</span></label>
+                        <select id="loanType" name="loanType" [(ngModel)]="application.loanType" required>
+                            <option value="" disabled selected>Select Loan Type</option>
+                            <option value="Personal Loan">Personal Loan</option>
+                            <option value="Home Loan">Home Loan</option>
+                            <option value="Business Loan">Business Loan</option>
+                            <option value="Education Loan">Education Loan</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="loanAmount">Loan Amount <span class="required">*</span></label>
+                        <input type="number" id="loanAmount" name="loanAmount" [(ngModel)]="application.loanAmount" required placeholder="Min ₹4,00,000" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rateOfInterest">Interest Rate (%) <span class="required">*</span></label>
+                        <input type="number" id="rateOfInterest" name="rateOfInterest" [(ngModel)]="application.rateOfInterest" step="0.01" required placeholder="e.g. 10.5" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="processingFees">Processing Fees <span class="required">*</span></label>
+                        <input type="number" id="processingFees" name="processingFees" [(ngModel)]="application.processingFees" required placeholder="e.g. 2500" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="branch">Sourcing Branch <span class="required">*</span></label>
+                        <input type="text" id="branch" name="branch" [(ngModel)]="application.branch" required placeholder="Branch City" />
+                    </div>
+                </div>
+            </div>
+
+    <div class="submit-area">
+        <button class="draft-btn" type="button" (click)="onSaveDraft()" [disabled]="savingDraft">
+            <span *ngIf="!savingDraft">Save as Draft</span>
+            <span *ngIf="savingDraft">Saving...</span>
+        </button>
+
+        <button class="secondary-btn" type="button" (click)="goToPersonalInfo()">
+            More Information →
+        </button>
+</div>
+        </form>
+
+        <div class="more-info-container" *ngIf="currentStep === 2">
+            <div class="header-section">
+                <h2 class="form-title">Step 2: KYC Verification</h2>
+                <p class="subtitle">Enter your government ID details for verification.</p>
+            </div>
+            
+            <div class="details-grid-verification">
+                <div class="input-group">
+                    <label>Aadhar Number (12 Digits) <span class="required">*</span></label>
+                    <input type="text" name="aadhar" [(ngModel)]="application.aadhar_number" 
+                           required pattern="^[0-9]{12}$" maxlength="12" #aadhar="ngModel"
+                           placeholder="0000 0000 0000" class="styled-input">
+                    <span class="error-message" *ngIf="aadhar.invalid && aadhar.touched">
+                        Exactly 12 digits required.
+                    </span>
+                </div>
+
+                <div class="input-group">
+                    <label>PAN Number (10 Characters) <span class="required">*</span></label>
+                    <input type="text" name="pan" [(ngModel)]="application.pan_number" 
+                           required pattern="^[A-Z]{5}[0-9]{4}[A-Z]{1}$" maxlength="10" #pan="ngModel"
+                           style="text-transform: uppercase;" placeholder="ABCDE1234F" class="styled-input">
+                    <span class="error-message" *ngIf="pan.invalid && pan.touched">
+                        Invalid format (e.g. ABCDE1234F).
+                    </span>
+                </div>
+            </div>
+
+            <div class="submit-area">
+                <button class="btn-back" type="button" (click)="currentStep = 1">← Back</button>
+                <button class="submit-btn" [disabled]="!application.aadhar_number || !application.pan_number" (click)="finalSubmit()">
+                    Submit Application
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>

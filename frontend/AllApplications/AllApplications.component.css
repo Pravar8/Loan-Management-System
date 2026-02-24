@@ -1,0 +1,240 @@
+/* Container & Layout */
+.all-applications-container {
+    padding: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.page-header { margin-bottom: 25px; }
+.subtitle { color: #666; font-size: 0.9rem; }
+
+/* Filter Section */
+.filter-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #f0f0f0;
+    margin-bottom: 30px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    align-items: flex-end;
+}
+
+.filter-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.styled-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    transition: all 0.3s ease;
+}
+
+.styled-input:focus {
+    outline: none;
+    border-color: #000080;
+    box-shadow: 0 0 0 3px rgba(0, 0, 128, 0.1);
+    background-color: #fff;
+}
+
+/* Placard / Card Grid */
+.applications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.application-card {
+    background: #fff;
+    border-radius: 10px;
+    border-left: 5px solid #000080; /* Consistent Navy Theme */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    padding: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.application-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+}
+
+/* Card Content Structure */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+.app-id { font-weight: 700; color: #000080; }
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #f0f0f0;
+}
+
+.card-body h4 { margin: 0 0 8px 0; color: #333; font-size: 1.1rem; }
+
+.amount-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #28a745;
+    margin: 5px 0;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 10px;
+}
+
+/* Single View / Detailed Window */
+.single-app-window {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    border-top: 6px solid #000080;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 25px 0;
+}
+
+.detail-section {
+    padding: 20px;
+    background: #fbfbfb;
+    border-radius: 8px;
+}
+
+.detail-section h3 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #000080;
+    font-size: 1.1rem;
+    color: #000080;
+}
+
+/* Buttons */
+.btn-apply {
+    background: #000080;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-apply:hover { background: #000066; }
+
+.revoke-btn {
+    background: #dc3545;
+    color: #fff;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.revoke-btn:hover { opacity: 0.85; }
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  align-items: flex-end;
+}
+
+.styled-input {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px 12px;
+  width: 100%;
+}
+
+.filter-group label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #000080; /* Your Navy Theme */
+  margin-bottom: 5px;
+  display: block;
+}
+
+/* Card Enhancements */
+.loan-type-tag {
+    font-size: 0.8rem;
+    color: #000080;
+    background: rgba(0, 0, 128, 0.05);
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.filter-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-reset {
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-reset:hover { background: #e0e0e0; }
+
+.no-data-msg {
+    text-align: center;
+    padding: 50px;
+    color: #888;
+    background: #f9f9f9;
+    border-radius: 12px;
+    border: 2px dashed #ddd;
+}
+
+/* Status Colors */
+.status-approved { background: #d4edda; color: #155724; }
+.status-under-review { background: #fff3cd; color: #856404; }
+.status-rejected { background: #f8d7da; color: #721c24; }

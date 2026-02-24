@@ -1,0 +1,62 @@
+<div class="signup-container">
+  <div class="form-box">
+    <h2>Create Account</h2>
+    
+    <form (ngSubmit)="onRegister()" #signUpForm="ngForm"> <!-- Template Reference Variable can be called in the future as signupform.form.valid-->
+      <div class="row">
+        <input 
+          type="text"
+          name="first_name" 
+          [(ngModel)]="user.first_name"  
+          placeholder="First Name" 
+          required>
+        <input
+          type="text" 
+          name="last_name" 
+          [(ngModel)]="user.last_name" 
+          placeholder="Last Name" 
+          required>
+      </div>
+
+      <input 
+        type="text" 
+        name="username" 
+        [(ngModel)]="user.username" 
+        placeholder="Username" 
+        required>
+
+      <input 
+        type="email" 
+        name="email" 
+        [(ngModel)]="user.email" 
+        placeholder="Email Address" 
+        required>
+
+      <input 
+        type="password" 
+        name="password" 
+        [(ngModel)]="user.password" 
+        placeholder="Password" 
+        required>
+
+      <input 
+        type="password" 
+        name="confirmPassword" 
+        [(ngModel)]="confirmPassword" 
+        placeholder="Confirm Password" 
+        required>
+
+      <p class="error-note" *ngIf="user.password && confirmPassword && user.password !== confirmPassword">
+        * Passwords do not match
+      </p>
+
+      <button 
+        type="submit" 
+        class="main-btn" 
+        [disabled]="!signUpForm.form.valid">  <!-- Disable button if form is invalid -->
+        Sign Up
+      </button>
+      <a routerLink="/signin" class="back-link">Already have an account? Sign In</a>
+    </form>
+  </div>
+</div>

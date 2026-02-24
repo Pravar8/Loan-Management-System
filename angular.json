@@ -1,0 +1,74 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "loan-app": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "frontend",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/loan-app",
+            "index": "frontend/index.html",
+            "main": "frontend/main.ts",
+            "polyfills": ["zone.js"],
+            "tsConfig": "tsconfig.json",
+            "assets": [
+              "frontend/favicon.ico",
+              {
+                "glob": "**/*",
+                "input": "frontend/Image",
+                "output": "/assets/Image"
+              }
+            ],
+            "styles": [
+              "frontend/styles.css"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "buildTarget": "loan-app:build"
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "loan-app:build:production"
+            },
+            "development": {
+              "buildTarget": "loan-app:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": "cc588c05-ee91-461f-b608-4a2fa6e099b7"
+  }
+}

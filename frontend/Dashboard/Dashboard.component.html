@@ -1,0 +1,73 @@
+<div class="dashboard-wrapper">
+  <header class="navbar">
+    <button class="menu-trigger" (click)="togglesidebar()" aria-label="Open Menu">
+      <div class="hamburger-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </button>
+    <div class="user-profile">
+      <span>Welcome, <strong>{{ username }}</strong></span>
+    </div>
+  </header>
+
+  <div class="overlay" *ngIf="issidebarOpen" (click)="togglesidebar()"></div>
+
+  <aside class="sidebar" [class.open]="issidebarOpen">
+    <div class="sidebar-header">
+      <button class="back-link" (click)="togglesidebar()">
+        <span class="arrow">&larr;</span> Back
+      </button>
+    </div>              
+    <nav class="sidebar-nav">
+      <a routerLink="/new-application" (click)="togglesidebar()" routerLinkActive="active">
+        <span class="icon"></span> New Application
+      </a>
+      <button routerLink="/new-application" (click)="togglesidebar()" class="active-link">
+        <span class="icon"></span>
+      </button>
+      <a routerLink="/all-applications" (click)="togglesidebar()" routerLinkActive="active">
+        <span class="icon"></span> All Applications
+      </a>
+      <div class="divider"></div>
+      <a class="signout-link" (click)="signOut()">
+        <span class="icon"></span> Sign Out
+      </a>
+    </nav>
+  </aside>
+  <main class="content-container" [class.shifted]="issidebarOpen">
+    <div class="hero-section">
+      <div class="action-bar">
+        <button class="primary-btn" (click)="navigateToCreate()">
+          + Create New Loan Application
+        </button>
+      </div>
+      <section *ngIf="applications.length === 0" class="placard">
+        <div class="warning-icon">⚠</div>
+        <div class="placard-text">
+          <h2>Data Unavailable</h2>
+          <p>Details are currently not available for your account.</p>
+        </div>
+      </section>
+
+      <div class="data-display-area" *ngIf="applications.length > 0">
+        <h3>Your Applications ({{ applications.length }})</h3>
+        <ul class="applications-list">
+          <li *ngFor="let app of applications" class="app-card">
+            <div class="card-header">
+              <div class="card-id">#{{ app.application_id }}</div>
+              <div class="card-status" [ngClass]="{ 'approved': app.status=='Approved', 'rejected': app.status=='Rejected' }">{{ app.status }}</div>
+            </div>
+            <div class="card-body">
+              <div class="card-row"><span class="label">Name:</span> <span>{{ app.name }}</span></div>
+              <div class="card-row"><span class="label">Sourcing:</span> <span>{{ app.sourcing }}</span></div>
+              <div class="card-row"><span class="label">Amount:</span> <span>{{ app.amount }}</span></div>
+              <div class="card-row"><span class="label">Type:</span> <span>{{ app.type }}</span></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,59 @@
+<div class="page-wrapper">
+  <div class="container-wide">
+    <div class="header-section">
+      <h2 class="form-title" style="text-align:center;">Step 2: Applicant Personal Information</h2>
+      <p class="subtitle" style="text-align:center; color: #666;">Please verify your identity details to complete the application.</p>
+    </div>
+
+    <form #personalForm="ngForm" (keydown.enter)="$event.preventDefault()">
+      <div class="form-grid">
+        <div class="form-column">
+          <div class="input-group">
+            <label>First Name <span class="required">*</span></label>
+            <input type="text" [(ngModel)]="personal.firstName" name="firstName" placeholder="First name" required />
+          </div>
+
+          <div class="input-group">
+            <label>Last Name <span class="required">*</span></label>
+            <input type="text" [(ngModel)]="personal.lastName" name="lastName" placeholder="Last name" required />
+          </div>
+
+          <div class="input-group">
+            <label>PAN Number <span class="required">*</span></label>
+            <input type="text" [(ngModel)]="personal.panNumber" name="panNumber" placeholder="ABCDE1234F" style="text-transform: uppercase;" required />
+          </div>
+        </div>
+
+        <div class="form-column">
+          <div class="input-group">
+            <label>Aadhar Number <span class="required">*</span></label>
+            <input type="text" [(ngModel)]="personal.aadharNumber" name="aadharNumber" placeholder="12-digit Aadhar number" maxlength="12" required />
+          </div>
+
+          <div class="input-group">
+            <label>Annual Income (₹) <span class="required">*</span></label>
+            <input type="number" [(ngModel)]="personal.annualIncome" name="annualIncome" placeholder="e.g. 1200000" required />
+          </div>
+          
+          <div class="info-box">
+            <small>ℹ️ Note: These details will be verified against your credit profile.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="submit-area" style="margin-top: 30px; display: flex; gap: 15px; justify-content: center;">
+        <button class="draft-btn" type="button" (click)="cancel()">
+          Cancel
+        </button>
+        
+        <button class="secondary-btn" type="button" (click)="saveAndReturn()">
+          ← Back to Loan Details
+        </button>
+
+        <button class="main-btn" type="button" (click)="onSubmit()" [disabled]="isSubmitting || !personalForm.valid">
+          {{ isSubmitting ? 'Registering...' : 'Final Submit & Apply' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,306 @@
+.dashboard-bg {
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    background:
+        linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)),
+        url("/assets/Image/finance.avif") center / cover no-repeat;
+    background-attachment: fixed;
+    position: relative;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 16px 24px;
+}
+
+.menu-trigger {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.hamburger-icon {
+    width: 28px;
+    height: 20px;
+    display: inline-block;
+    position: relative;
+}
+
+.hamburger-icon span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: #222;
+    border-radius: 2px;
+    margin: 4px 0;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+} 
+
+.user-profile {
+    font-weight: bold;
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background: rgba(250, 250, 250, 0.8); 
+}
+
+.content-container {
+    padding: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    transition: transform 0.28s ease;
+}
+
+.action-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 50px;
+}
+
+.action-bar button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    background-color: navy;  
+    color: white;
+}
+
+.create-btn {
+    background-color: #4A90E2;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.placard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 100px;
+    text-align: center;
+    color: #222;
+    background: rgba(255,255,255,0.18);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 30px 40px;
+    transition: background 0.3s;
+}
+
+.dashboard-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.top-nav {
+  background-color: #004085;
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  margin-right: 20px;
+}
+
+
+.dashboard-container {
+    position: relative;
+    min-height: 100vh;
+}
+
+
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px; 
+    width: 280px;
+    height: 100vh;
+    background-color: #111;
+    color: #eee;
+    transition: left 0.28s ease-in-out;
+    z-index: 1100;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.45);
+    display: flex;
+    flex-direction: column;
+    padding-top: 12px;
+}
+
+.sidebar.open {
+    left: 0; 
+}
+
+/* overlay effect shown when sidebar is open. It dims the main content and highlights the sidebar */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1050;
+}
+
+.sidebar-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Back button at top of sidebar */
+.back-link {
+    display: inline-block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 8px;
+    color: #fff;
+    background: transparent;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.back-link .arrow {
+    margin-right: 8px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 0;
+    gap: 6px;
+}
+
+.sidebar-nav a {
+    padding: 14px 20px;
+    color: #ddd;
+    text-decoration: none; 
+    font-size: 16px;
+    transition: background 0.18s, padding-left 0.18s;
+}
+
+.sidebar-nav a:hover {
+    background: rgba(255,255,255,0.04);
+    color: #fff;
+    padding-left: 28px;
+} 
+
+
+.sidebar-header {
+    padding: 20px;
+    background: #252525;
+    border-bottom: 1px solid #333;
+}
+
+.back-btn {
+    background: #444;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    width: 100%;
+    text-align: left;
+}
+
+.back-btn:hover {
+    background: #555;
+}
+
+
+.Sidebar nav {
+    display: flex;
+    flex-direction: column;
+    padding-top: 10px;
+}
+
+.Sidebar nav a {
+    padding: 15px 25px;
+    color: #ccc;
+    text-decoration: none; 
+    font-size: 16px;
+    transition: 0.2s;
+    border-bottom: 1px solid #222;
+}
+
+.Sidebar nav a:hover {
+    background: #2c3e50;
+    color: white;
+    padding-left: 35px; 
+}
+
+/* Application cards */
+.applications-list {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.app-card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    min-height: 120px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.app-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.card-id {
+    font-weight: 700;
+    color: #222;
+}
+
+.card-status {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: #6c757d;
+}
+
+.card-status.approved { background: #28a745; }
+.card-status.rejected { background: #dc3545; }
+
+.card-body { display: flex; flex-direction: column; gap: 6px; }
+.card-row { display: flex; justify-content: space-between; gap: 6px; }
+.card-row .label { color: #666; font-weight: 600; }
+
+@media (max-width: 600px) {
+    .applications-list { grid-template-columns: 1fr; }
+}
